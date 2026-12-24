@@ -16,7 +16,12 @@ const nextConfig = {
   // slash when someone arrives at the bare path.
   skipTrailingSlashRedirect: true,
   async rewrites() {
+    // This independent Next.js app includes the prefix in its asset URLs.
+    const maintenance = 'https://la-city-maintenance.vercel.app/la-city-maintenance'
     return [
+      { source: '/la-city-maintenance', destination: maintenance },
+      { source: '/la-city-maintenance/', destination: maintenance },
+      { source: '/la-city-maintenance/:path+', destination: maintenance + '/:path+' },
       { source: '/baughn-family', destination: 'https://baughn-family.vercel.app/' },
       { source: '/baughn-family/', destination: 'https://baughn-family.vercel.app/' },
       { source: '/baughn-family/:path+', destination: 'https://baughn-family.vercel.app/:path+' },
