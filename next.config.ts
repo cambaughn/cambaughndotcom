@@ -10,6 +10,18 @@ const nextConfig = {
       },
     ],
   },
+  // /baughn-family is a separate, private, password-protected site. It is a plain
+  // static page that loads its files by relative path, so it must keep its trailing
+  // slash: Next's automatic slash removal is turned off. The page itself adds the
+  // slash when someone arrives at the bare path.
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      { source: '/baughn-family', destination: 'https://baughn-family.vercel.app/' },
+      { source: '/baughn-family/', destination: 'https://baughn-family.vercel.app/' },
+      { source: '/baughn-family/:path+', destination: 'https://baughn-family.vercel.app/:path+' },
+    ]
+  },
   async headers() {
     return [
       {
