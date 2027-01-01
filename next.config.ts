@@ -18,7 +18,12 @@ const nextConfig = {
   async rewrites() {
     // This independent Next.js app includes the prefix in its asset URLs.
     const maintenance = 'https://la-city-maintenance.vercel.app/la-city-maintenance'
+    // Another independent app (Vite) that builds its asset URLs under /first-aid/.
+    const firstAid = 'https://first-aid-black.vercel.app/first-aid'
     return [
+      { source: '/first-aid', destination: firstAid + '/' },
+      { source: '/first-aid/', destination: firstAid + '/' },
+      { source: '/first-aid/:path+', destination: firstAid + '/:path+' },
       { source: '/la-city-maintenance', destination: maintenance },
       { source: '/la-city-maintenance/', destination: maintenance },
       { source: '/la-city-maintenance/:path+', destination: maintenance + '/:path+' },
